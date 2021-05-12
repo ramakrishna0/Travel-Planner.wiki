@@ -52,3 +52,6 @@ Customers who are interested in travel, have to go through a few different mobil
 ![eat](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/eatmap.png)
 ### Pressing the history button allows the user to see the restaurants they previously searched and clicked for quick access.
 ![eat](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/eathistory.png)
+
+# Conclusion
+For this project we wanted to create an application that could be useful in a real world scenario. We used things we learned in class and in our ICPs to create a fully functional and helpful app with a great UI and UX that can be useful for travelers to plan their trips.
