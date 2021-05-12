@@ -45,7 +45,7 @@ Customers who are interested in travel, have to go through a few different mobil
 ### Pressing the go button loads hotels in the state and provides the names, ratings and the price of the hotels.
 ![stay](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/staysearch.png)
 ## Eat activity
-### The user is asked to enter the address of the location and the type of food they want to search.
+### The user is asked to enter a location and the type of food they want to search.
 ### Pressing the go button loads the restaurants that offer the type of food in the area that the user chose.
 ![eat](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/eatsearch.png)
 ### The restaurants name and address are displayed in the results and clicking on them opens Google Maps to get directions to the restaurant.
