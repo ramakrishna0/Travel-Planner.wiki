@@ -30,16 +30,25 @@ Customers who are interested in travel, have to go through a few different mobil
 
 # The Travel Planner in action
 ### When the application is first launched the user is welcomed by the animated splash screen.
+![splash](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/splash.png)
 ### The user starts in the explore activity but can click to go to the stay or eat activity using the bottom navigation.
-## Explore
+## Explore activity
 ### The user can use the drop down menu to select from the listed states.
+![explore](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/exploremenu.png)
 ### Pressing the go button loads parks in the state and provides the names, description and the activities offered at the park.
+![explore](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/exploresearch.png)
 ### Clicking on one of these parks opens the browser to the official Nation Park Service website to provide additional information.
-## Stay
+![explore](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/explorewebsite.png)
+## Stay activity
 ### The user can use the drop down menu to select from the listed states.
+![stay](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/staymenu.png)
 ### Pressing the go button loads hotels in the state and provides the names, ratings and the price of the hotels.
-## Eat
+![stay](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/staysearch.png)
+## Eat activity
 ### The user is asked to enter the address of the location and the type of food they want to search.
 ### Pressing the go button loads the restaurants that offer the type of food in the area that the user chose.
+![eat](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/eatsearch.png)
 ### The restaurants name and address are displayed in the results and clicking on them opens Google Maps to get directions to the restaurant.
+![eat](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/eatmap.png)
 ### Pressing the history button allows the user to see the restaurants they previously searched and clicked for quick access.
+![eat](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/eathistory.png)
