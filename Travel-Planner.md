@@ -32,7 +32,7 @@ Customers who are interested in travel, have to go through a few different mobil
 
 ### Opening animation for travel planner:
 ``` 
-ImageView imageView = this.findViewById(R.id.launcher_gif);
+        ImageView imageView = this.findViewById(R.id.launcher_gif);
         Glide.with(this).asGif().load(R.drawable.launcher).into(imageView);
 
         new Handler().postDelayed(new Runnable() {
@@ -48,7 +48,7 @@ ImageView imageView = this.findViewById(R.id.launcher_gif);
 
 ### Working with spinners from UI to get the data in the backend.
 ```
-go_clicked.setOnClickListener(new View.OnClickListener() {
+        go_clicked.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String selected_location = spinner.getSelectedItem().toString();
@@ -62,7 +62,7 @@ go_clicked.setOnClickListener(new View.OnClickListener() {
 
 ### Using SQLite to store history of User:
 ```
-public boolean addVenue(Venue venue) {
+    public boolean addVenue(Venue venue) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
         cv.put("name", venue.getName());
@@ -103,7 +103,7 @@ public boolean addVenue(Venue venue) {
 
 ### Fetch results using stateCode with NPS API:
 ```
-public void fetchResults(String stateCode) {
+    public void fetchResults(String stateCode) {
         String urlFinal = url1 + stateCode + url2;
         AsyncHttpClient client = new AsyncHttpClient();
         Log.d(TAG, "fetchResults: " +  stateCode);
@@ -143,6 +143,7 @@ public void fetchResults(String stateCode) {
                 Log.d(TAG, "onFailure: " + errorResponse);
             }
         });
+    }
 ```
 
 # The Travel Planner in action
