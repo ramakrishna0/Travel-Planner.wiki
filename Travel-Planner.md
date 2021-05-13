@@ -28,6 +28,123 @@ Customers who are interested in travel, have to go through a few different mobil
 ### We also added a database to the eat module to store searched data
 ### Finally, over the last iteration we made tweaks to the code to enhance both the UI and UX.
 
+## Code Snippets:
+
+### Opening animation for travel planner:
+``` 
+ImageView imageView = this.findViewById(R.id.launcher_gif);
+        Glide.with(this).asGif().load(R.drawable.launcher).into(imageView);
+
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+
+                Intent i = new Intent(SplashActivity.this, MainActivity.class);
+                startActivity(i);
+                finish();
+            }
+        }, 8000); 
+```
+
+### Working with spinners from UI to get the data in the backend.
+```
+go_clicked.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String selected_location = spinner.getSelectedItem().toString();
+                int position= selected_location.indexOf("-");
+                String substring_selected_location = selected_location.substring(position+1);
+                fetchResults(substring_selected_location);
+                Log.d(TAG, "onClick: " + substring_selected_location);
+            }
+        });
+```
+
+### Using SQLite to store history of User:
+```
+public boolean addVenue(Venue venue) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("name", venue.getName());
+        cv.put("context", venue.getContextLine());
+        cv.put("address", venue.getFormattedaAddress());
+
+        long insert = db.insert(TABLE_NAME, null, cv);
+        if(insert==-1) {
+            return false;
+        }
+        return true;
+    }
+
+    public List<Venue> fetch() {
+        List<Venue> results =  new ArrayList<>();
+        String query = "select * from "+ TABLE_NAME +" order by id desc limit 10";
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(query, null);
+        Log.d(TAG, "fetch: ");
+
+        if(cursor.moveToFirst()) {
+            do {
+                Venue v = new Venue();
+                v.setName(cursor.getString(1));
+                v.setContextLine(cursor.getString(2));
+                v.setFormattedaAddress(cursor.getString(3));;
+                results.add(v);
+            } while(cursor.moveToNext());
+        } else {
+
+        }
+        cursor.close();
+        db.close();
+        Log.d(TAG, "fetch: " + results);
+        return results;
+    }
+```
+
+### Fetch results using stateCode with NPS API:
+```
+public void fetchResults(String stateCode) {
+        String urlFinal = url1 + stateCode + url2;
+        AsyncHttpClient client = new AsyncHttpClient();
+        Log.d(TAG, "fetchResults: " +  stateCode);
+        client.get( urlFinal, new JsonHttpResponseHandler() {
+            @Override
+            public void onSuccess(int statusCode, Header[] headers, JSONObject response) {
+                Log.d(TAG, "onSuccess: " + statusCode);
+                try {
+                    List<Activity> activityList = new ArrayList<>();
+                    JSONArray datas = response.getJSONArray("data");
+                    for(int k=0; k< datas.length(); k++) {
+                        JSONObject data = datas.getJSONObject(k);
+                        Activity a = new Activity();
+                        a.setFullName(data.getString("fullName"));
+                        a.setDescription(data.getString("description"));
+                        a.setDirectionsUri(data.getString("directionsUrl"));
+                        JSONArray activities = data.getJSONArray("activities");
+                        int len = activities.length();
+                        String[] activity = new String[len];
+                        for(int i=0; i<len; i++) {
+                            activity[i] = activities.getJSONObject(i).getString("name");
+                        }
+                        a.setActivities(activity);
+                        activityList.add(a);
+
+                    }
+                    ActivityAdapter adaptorA = new ActivityAdapter(getContext(), R.layout.explore_list_item, (ArrayList<Activity>) activityList);
+                    mListView.setAdapter(adaptorA);
+
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+            @Override
+            public void onFailure(int statusCode, Header[] headers, Throwable throwable, JSONObject errorResponse) {
+                Log.d(TAG, "onFailure: code:" + statusCode);
+                Log.d(TAG, "onFailure: " + errorResponse);
+            }
+        });
+```
+
 # The Travel Planner in action
 ### When the application is first launched the user is welcomed by the animated splash screen.
 ![splash](https://github.com/ramakrishna0/Travel-Planner/blob/main/Documentation/splash.png)
